@@ -315,7 +315,6 @@ function Footer() {
       <span>
         © {new Date().getFullYear()} {profile.firstName} {profile.lastName}
       </span>
-      <span>Made with React, Vite &amp; lots of color ✦</span>
     </footer>
   )
 }
