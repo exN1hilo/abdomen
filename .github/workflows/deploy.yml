@@ -1,7 +1,8 @@
 name: Deploy to GitHub Pages
 
-# Builds the site and publishes the result to the "gh-pages" branch.
-# In Settings -> Pages choose: Deploy from a branch -> gh-pages -> / (root)
+# Builds the site and publishes it straight to GitHub Pages.
+# In Settings -> Pages choose: Source -> GitHub Actions
+# The custom domain comes from public/CNAME and the Pages settings.
 
 on:
   push:
@@ -9,11 +10,16 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -22,16 +28,16 @@ jobs:
           node-version: 20
       - run: npm install
       - run: npm run build
-      - uses: peaceiris/actions-gh-pages@v4
+      - uses: actions/upload-pages-artifact@v3
         with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./dist
-          cname: abdomen.codes
-      # Pushes made with GITHUB_TOKEN don't always start a Pages rebuild,
-      # so ask GitHub Pages to republish the gh-pages branch explicitly.
-      - name: Request GitHub Pages rebuild
-        run: |
-          curl -fsS -X POST \
-            -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-            -H "Accept: application/vnd.github+json" \
-            https://api.github.com/repos/${{ github.repository }}/pages/builds
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
