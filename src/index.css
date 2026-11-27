@@ -26,6 +26,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
+  overflow-x: clip; /* stop the tilted marquee from making the page scroll sideways */
 }
 
 body {
@@ -35,7 +36,7 @@ body {
   font-family: var(--body);
   font-size: 18px;
   line-height: 1.6;
-  overflow-x: hidden;
+  overflow-x: clip;
   background-image: radial-gradient(rgba(17, 17, 17, 0.12) 1.2px, transparent 1.2px);
   background-size: 22px 22px;
 }
