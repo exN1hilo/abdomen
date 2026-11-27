@@ -177,7 +177,7 @@ function Experience() {
   return (
     <section className="section" id="experience">
       <SectionTitle kicker="02 / Experience" c="blue">
-        Where I&apos;ve worked
+        My journey so far
       </SectionTitle>
       <div className="timeline">
         {experience.map((job, i) => (
