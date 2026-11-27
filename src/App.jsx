@@ -44,9 +44,8 @@ function Nav() {
 
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
-      <a href="#top" className="logo" onClick={() => setOpen(false)}>
-        {profile.firstName.charAt(0)}
-        <span>.</span>
+      <a href="#top" className="logo" aria-label="Back to top" onClick={() => setOpen(false)}>
+        <img src={`${import.meta.env.BASE_URL}avatar.jpg`} alt="" />
       </a>
       <button
         className="nav__toggle"
@@ -110,7 +109,9 @@ function Hero() {
       <div className="hero__shape" aria-hidden="true">
         <div className="shape shape--circle" />
         <div className="shape shape--square" />
-        <div className="shape shape--star">✦</div>
+        <div className="shape shape--star">
+          <img src={`${import.meta.env.BASE_URL}avatar.jpg`} alt="" />
+        </div>
       </div>
     </section>
   )
